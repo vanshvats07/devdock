@@ -6,6 +6,8 @@ import { ChevronRight, Shield } from "lucide-react";
 import { getToolById } from "@/lib/tools/registry";
 import { Badge } from "@/components/ui/badge";
 import { ToolIcon } from "@/components/shared/tool-icon";
+import { FavoriteButton } from "@/components/shared/favorite-button";
+import { useToolPreferences } from "@/hooks/use-tool-preferences";
 
 interface ToolShellProps {
   toolId: string;
@@ -15,6 +17,11 @@ interface ToolShellProps {
 
 export function ToolShell({ toolId, actions, children }: ToolShellProps) {
   const tool = getToolById(toolId);
+  const { recordVisit } = useToolPreferences();
+
+  React.useEffect(() => {
+    recordVisit(toolId);
+  }, [recordVisit, toolId]);
 
   if (!tool) {
     return null;
@@ -66,9 +73,10 @@ export function ToolShell({ toolId, actions, children }: ToolShellProps) {
             </div>
           </div>
 
-          {actions ? (
-            <div className="flex flex-wrap items-center gap-2">{actions}</div>
-          ) : null}
+          <div className="flex flex-wrap items-center gap-2">
+            <FavoriteButton toolId={tool.id} showLabel />
+            {actions}
+          </div>
         </div>
       </header>
 

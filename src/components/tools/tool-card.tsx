@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ToolDefinition } from "@/lib/tools/types";
 import { ToolIcon } from "@/components/shared/tool-icon";
+import { FavoriteButton } from "@/components/shared/favorite-button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -31,7 +32,7 @@ export function ToolCard({ tool, action }: ToolCardProps) {
                 {tool.badge}
               </Badge>
             ) : null}
-            {action}
+            {action ?? <FavoriteButton toolId={tool.id} />}
           </div>
         </div>
 

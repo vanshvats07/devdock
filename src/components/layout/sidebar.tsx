@@ -5,14 +5,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpen,
+  Clock,
   Code2,
   GitPullRequest,
   Home,
   LayoutGrid,
   Search,
+  Star,
   X,
 } from "lucide-react";
-import { TOOL_CATEGORIES, getToolsByCategory } from "@/lib/tools/registry";
+import {
+  TOOL_CATEGORIES,
+  getToolById,
+  getToolsByCategory,
+} from "@/lib/tools/registry";
+import type { ToolDefinition } from "@/lib/tools/types";
+import { useToolPreferences } from "@/hooks/use-tool-preferences";
 import { ToolIcon } from "@/components/shared/tool-icon";
 import { Kbd } from "@/components/ui/kbd";
 import { cn } from "@/lib/utils";
@@ -32,6 +40,24 @@ const PRIMARY_LINKS = [
 
 export function Sidebar({ open, onClose, onOpenSearch }: SidebarProps) {
   const pathname = usePathname();
+  const { favorites, recents } = useToolPreferences();
+
+  const favoriteTools = React.useMemo(
+    () =>
+      favorites
+        .map((id) => getToolById(id))
+        .filter((t): t is ToolDefinition => Boolean(t)),
+    [favorites],
+  );
+
+  const recentTools = React.useMemo(
+    () =>
+      recents
+        .slice(0, 4)
+        .map((id) => getToolById(id))
+        .filter((t): t is ToolDefinition => Boolean(t)),
+    [recents],
+  );
 
   const content = (
     <div className="flex h-full flex-col bg-card/70 backdrop-blur-sm">
@@ -109,6 +135,72 @@ export function Sidebar({ open, onClose, onOpenSearch }: SidebarProps) {
           })}
         </div>
 
+        {favoriteTools.length > 0 ? (
+          <div className="space-y-1">
+            <p className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium tracking-wider text-muted-foreground/80 uppercase">
+              <Star className="h-3 w-3 text-amber-500" aria-hidden="true" />
+              Favorites
+            </p>
+            <div className="space-y-0.5">
+              {favoriteTools.map((tool) => {
+                const active = pathname === tool.route;
+                return (
+                  <Link
+                    key={`fav-${tool.id}`}
+                    href={tool.route}
+                    onClick={onClose}
+                    className={cn(
+                      "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      active
+                        ? "bg-brand/10 text-brand dark:bg-brand/15"
+                        : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+                    )}
+                  >
+                    <ToolIcon
+                      name={tool.icon}
+                      className="h-3.5 w-3.5 shrink-0"
+                    />
+                    <span className="truncate">{tool.shortName}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
+        {recentTools.length > 0 ? (
+          <div className="space-y-1">
+            <p className="flex items-center gap-1.5 px-2.5 text-[11px] font-medium tracking-wider text-muted-foreground/80 uppercase">
+              <Clock className="h-3 w-3" aria-hidden="true" />
+              Recent
+            </p>
+            <div className="space-y-0.5">
+              {recentTools.map((tool) => {
+                const active = pathname === tool.route;
+                return (
+                  <Link
+                    key={`recent-${tool.id}`}
+                    href={tool.route}
+                    onClick={onClose}
+                    className={cn(
+                      "flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      active
+                        ? "bg-brand/10 text-brand dark:bg-brand/15"
+                        : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+                    )}
+                  >
+                    <ToolIcon
+                      name={tool.icon}
+                      className="h-3.5 w-3.5 shrink-0"
+                    />
+                    <span className="truncate">{tool.shortName}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
+
         {TOOL_CATEGORIES.map((category) => {
           const tools = getToolsByCategory(category.id);
           return (
@@ -159,12 +251,10 @@ export function Sidebar({ open, onClose, onOpenSearch }: SidebarProps) {
 
   return (
     <>
-      {/* Desktop persistent sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-border lg:sticky lg:top-0 lg:block lg:h-screen">
         {content}
       </aside>
 
-      {/* Mobile drawer */}
       {open ? (
         <div
           className="fixed inset-0 z-50 flex lg:hidden"
