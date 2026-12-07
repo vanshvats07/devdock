@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an improvement to existing DevDock tools or UX.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: What developer task is currently harder or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the behavior, UI, or keyboard shortcut you would like to see.
+    validations:
+      required: true
+  - type: checkboxes
+    id: client_side
+    attributes:
+      label: Privacy Alignment
+      options:
+        - label: This feature can run 100% client-side in the browser without external API uploads.
+          required: true

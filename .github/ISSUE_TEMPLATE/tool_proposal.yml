@@ -1,0 +1,37 @@
+name: Tool Proposal
+description: Propose a new client-side developer utility for DevDock.
+title: "[Tool]: "
+labels: ["new-tool", "enhancement"]
+body:
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool Name
+      placeholder: e.g. JWT Decoder
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Formatting
+        - Encoding
+        - Generators
+        - Testing
+        - Converters
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Inputs, Outputs & Features
+      description: Describe what inputs the tool accepts, what outputs/validations it provides, and any edge cases.
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing_to_contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I am interested in opening a PR to implement this tool.
