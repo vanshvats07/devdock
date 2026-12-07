@@ -1,6 +1,8 @@
 # DevDock
 
 > **Everything developers need, in one dock.**
+> 
+🌐 [Live Demo](https://devdock-tawny.vercel.app)
 
 DevDock is a fast, privacy-first, open-source developer productivity workbench built with Next.js App Router, TypeScript, Tailwind CSS, and Vitest. Every utility executes locally inside your browser—no telemetry, no accounts, and no server uploads.
 
